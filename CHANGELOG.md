@@ -12,6 +12,11 @@ a deprecation window (see `GOVERNANCE.md` § Scope discipline).
 
 ### Added
 
+- **action:** add `dbt`, `format`, and `output` inputs to `action.yml` so
+  GitHub Actions workflows can enable the dbt-aware rule pack
+  (`DBT001`-`DBT007`) and write SARIF reports for GitHub Code Scanning.
+  Inputs are passed through `env:` and quoted shell variables
+  ([#129](https://github.com/Pawansingh3889/sql-sop/issues/129)).
 - **`python -m sql_guard`**: the package now ships a `__main__.py`, so
   the linter can run under a chosen interpreter when the scripts
   directory is not on `PATH` (some CI images and Windows setups). It

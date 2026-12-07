@@ -21,6 +21,18 @@ inputs:
     description: 'Also scan .py files for SQL strings in execute() / read_sql() / sqlalchemy.text() calls'
     required: false
     default: 'false'
+  dbt:
+    description: 'Activate the dbt-aware rule pack (DBT001-DBT007)'
+    required: false
+    default: 'false'
+  format:
+    description: 'Output format (terminal or sarif)'
+    required: false
+    default: 'terminal'
+  output:
+    description: 'Write SARIF report to this file instead of stdout (sarif format only)'
+    required: false
+    default: ''
 runs:
   using: 'composite'
   steps:
@@ -54,6 +66,9 @@ runs:
         SEVERITY: ${{ inputs.severity }}
         FAIL_FAST: ${{ inputs.fail-fast }}
         INCLUDE_PYTHON: ${{ inputs.include-python }}
+        DBT: ${{ inputs.dbt }}
+        FORMAT: ${{ inputs.format }}
+        OUTPUT: ${{ inputs.output }}
       run: |
         # `paths` accepts several space-separated entries, so it is split on
         # whitespace only, never re-parsed as shell syntax.
@@ -64,5 +79,14 @@ runs:
         fi
         if [ "$INCLUDE_PYTHON" = "true" ]; then
           args+=(--include-python)
+        fi
+        if [ "$DBT" = "true" ]; then
+          args+=(--dbt)
+        fi
+        if [ -n "$FORMAT" ]; then
+          args+=(--format "$FORMAT")
+        fi
+        if [ -n "$OUTPUT" ]; then
+          args+=(--output "$OUTPUT")
         fi
         sql-sop "${args[@]}"
