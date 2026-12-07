@@ -134,6 +134,49 @@ jobs:
 
 That's it. Every SQL change gets an instant, rule-based lint on the PR.
 
+#### Action inputs
+
+| Input | Default | Description |
+|---|---|---|
+| `paths` | `.` | Files or directories to check (space-separated) |
+| `severity` | `warning` | Minimum severity to report (`error` or `warning`) |
+| `fail-fast` | `false` | Stop after first error |
+| `include-python` | `false` | Also scan `.py` files for SQL strings in `execute()` / `read_sql()` / `sqlalchemy.text()` calls |
+| `dbt` | `false` | Activate the dbt-aware rule pack (`DBT001`-`DBT007`) |
+| `format` | `terminal` | Output format (`terminal` or `sarif`) |
+| `output` | `''` | Write SARIF report to this file instead of stdout (`sarif` format only) |
+
+To run the dbt rule pack and upload findings to GitHub Code Scanning:
+
+```yaml
+# .github/workflows/dbt-sql-quality.yml
+name: dbt SQL Quality
+on:
+  pull_request:
+    paths: ['**/*.sql']
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Pawansingh3889/sql-sop@v0.11.0
+        with:
+          dbt: 'true'
+          format: sarif
+          output: sql-sop.sarif
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: sql-sop.sarif
+```
+
+`if: always()` is required on the `upload-sarif` step: `sql-sop check` writes the SARIF file and exits `1` when errors are found, so without `if: always()` findings would not be uploaded to GitHub Code Scanning.
+
 The Action installs sql-sop from its own checkout, not from PyPI, so pinning a tag (`@v0.11.0`) pins the rules too. `@main` installs the code on `main`, which can be ahead of the last release.
 
 ### Step 3 (optional): CLI for manual checks
