@@ -29,7 +29,7 @@ One bad SQL query can delete production data, expose customer records, or bring 
 | | |
 |---|---|
 | Rules | 48 (9 errors, 25 warnings, 3 structural, 6 T-SQL, 5 Python-source); 53 with `--contract`, 55 with `--dbt` |
-| Tests | 445 |
+| Tests | 489 |
 | Scan speed | 0.08s across 200 files |
 | PyPI installs | 2,000+ (mirrors excluded) |
 | Version | 0.11.0 |
