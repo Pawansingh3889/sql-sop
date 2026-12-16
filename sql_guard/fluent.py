@@ -1,4 +1,4 @@
-"""Fluent API for sql-guard.
+"""Fluent API for sql-sop.
 
 Provides a chainable builder pattern for programmatic SQL validation.
 

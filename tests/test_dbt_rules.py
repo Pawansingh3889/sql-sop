@@ -819,6 +819,7 @@ def test_cli_dbt_flag_activates_dbt005(tmp_path):
 
 def test_cli_dbt_mart_path_flag(tmp_path):
     """--dbt-mart-path gold makes models/gold/ a mart layer for DBT005."""
+    from typer.main import get_command
     from typer.testing import CliRunner
 
     from sql_guard.cli import app
@@ -828,6 +829,10 @@ def test_cli_dbt_mart_path_flag(tmp_path):
     gold.mkdir(parents=True)
     model = gold / "fct_orders.sql"
     model.write_text("SELECT * FROM {{ ref('stg_orders') }}\n")
+
+    check = get_command(app).commands["check"]
+    option = next(param for param in check.params if param.name == "dbt_mart_path")
+    assert "Overrides dbt_mart_paths in .sql-sop.yml" in option.help
 
     runner = CliRunner()
     result = runner.invoke(app, ["check", "--dbt", "--dbt-mart-path", "gold", str(model)])

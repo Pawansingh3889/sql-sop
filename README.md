@@ -374,10 +374,10 @@ sql-sop check . --format sarif --output results.sarif
 In a GitHub Actions workflow:
 
 ```yaml
-- run: sql-sop check . --format sarif --output sql-guard.sarif
+- run: sql-sop check . --format sarif --output sql-sop.sarif
 - uses: github/codeql-action/upload-sarif@v3
   with:
-    sarif_file: sql-guard.sarif
+    sarif_file: sql-sop.sarif
 ```
 
 ---
@@ -393,7 +393,7 @@ sql-sop is designed to be fast:
 
 ```
 Benchmark: 200 SQL files, 20 SQL rules
-  sql-guard:  0.08 seconds
+  sql-sop:  0.08 seconds
   sqlfluff:   45 seconds (560x slower)
 ```
 

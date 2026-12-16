@@ -46,6 +46,10 @@ a deprecation window (see `GOVERNANCE.md` § Scope discipline).
   so `check --format sarif` output stays parseable
   ([#101](https://github.com/Pawansingh3889/sql-sop/issues/101)).
 
+### Changed
+
+- Docstrings, `--dbt-mart-path` help, and the README SARIF workflow and benchmark label now say sql-sop (config help says `.sql-sop.yml`). (#127)
+
 ### Fixed
 
 - **action:** the GitHub Action now installs sql-sop from its own checkout
