@@ -1,4 +1,4 @@
-"""sql-guard — fast rule-based SQL linter."""
+"""sql-sop — fast rule-based SQL linter."""
 
 from importlib.metadata import PackageNotFoundError, version
 

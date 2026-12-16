@@ -22,7 +22,7 @@ SARIF_SCHEMA = (
 
 
 def _level(severity: str) -> str:
-    """Map sql-guard severity to SARIF level."""
+    """Map sql-sop severity to SARIF level."""
     return {"error": "error", "warning": "warning"}.get(severity, "note")
 
 
