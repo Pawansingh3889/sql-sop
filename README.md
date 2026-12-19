@@ -146,7 +146,7 @@ That's it. Every SQL change gets an instant, rule-based lint on the PR.
 | `format` | `terminal` | Output format (`terminal` or `sarif`) |
 | `output` | `''` | Write SARIF report to this file instead of stdout (`sarif` format only) |
 
-To run the dbt rule pack and upload findings to GitHub Code Scanning:
+To run the dbt rule pack and upload findings to GitHub Code Scanning (the `dbt`, `format` and `output` inputs are not in the `v0.11.0` release, so this example uses `@main` until the next tag; pin that tag once it is out):
 
 ```yaml
 # .github/workflows/dbt-sql-quality.yml
@@ -164,7 +164,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Pawansingh3889/sql-sop@v0.11.0
+      - uses: Pawansingh3889/sql-sop@main
         with:
           dbt: 'true'
           format: sarif
